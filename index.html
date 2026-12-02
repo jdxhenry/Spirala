@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirala Ecovillage | Regenerative Living & Permaculture in Portugal</title>
+    <meta name="description" content="Spirala Ecovillage is a non-profit regenerative living project and permaculture sanctuary in Portugal dedicated to ecological restoration, slow living, and community resilience.">
+    
+    <!-- Google Fonts: Fraunces (Organic Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            DEFAULT: '#F9F8F4',
+                            dark: '#F0EDE5',
+                            light: '#FDFCF9'
+                        },
+                        forest: {
+                            DEFAULT: '#1E3A2F',
+                            light: '#2C5243',
+                            dark: '#13261F',
+                            muted: '#4A665B'
+                        },
+                        terracotta: {
+                            DEFAULT: '#C86D51',
+                            hover: '#B35B40',
+                            light: '#F4E5E0'
+                        },
+                        sage: {
+                            DEFAULT: '#8FA395',
+                            light: '#E3EAE5'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-forest font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. STICKY MINIMALIST NAVIGATION BAR
+    ====================================================================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream/90 backdrop-blur-md border-b border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full bg-forest text-cream flex items-center justify-center transition-transform duration-500 group-hover:rotate-45">
+                        <!-- Spiral Leaf SVG Icon -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 12c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3c-2.76 0-5-2.24-5-5s2.24-5 5-5c3.87 0 7 3.13 7 7s-3.13 7-7 7c-4.97 0-9-4.03-9-9s4.03-9 9-9" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-forest block leading-none">Spirala</span>
+                        <span class="text-[11px] uppercase tracking-[0.2em] text-forest-muted font-medium block mt-0.5">Ecovillage Portugal</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#mission" class="text-sm font-medium text-forest/80 hover:text-terracotta transition-colors">Mission</a>
+                    <a href="#pillars" class="text-sm font-medium text-forest/80 hover:text-terracotta transition-colors">Pillars</a>
+                    <a href="#experiences" class="text-sm font-medium text-forest/80 hover:text-terracotta transition-colors">Experiences</a>
+                    <a href="#impact" class="text-sm font-medium text-forest/80 hover:text-terracotta transition-colors">Impact</a>
+                    <a href="#donate" class="text-sm font-medium text-forest/80 hover:text-terracotta transition-colors">Donate</a>
+                </nav>
+
+                <!-- Primary CTA & Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('Volunteer & Community Inquiry', 'Tell us how you would like to contribute your hands, heart, or skills to Spirala Ecovillage.')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-forest text-cream text-sm font-medium hover:bg-forest-light transition-all shadow-sm hover:shadow">
+                        Get Involved
+                    </button>
+
+                    <!-- Mobile Menu Toggle Button -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-forest hover:bg-forest/5 transition-colors focus:outline-none">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-forest/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#mission" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-dark">Mission & Story</a>
+            <a href="#pillars" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-dark">Core Pillars</a>
+            <a href="#experiences" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-dark">Experiences & Volunteering</a>
+            <a href="#impact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-dark">Ecological Impact</a>
+            <a href="#donate" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-forest hover:bg-cream-dark">Support & Donate</a>
+            <div class="pt-3 px-2">
+                <button onclick="openModal('Get Involved with Spirala', 'Join our seasonal volunteer program, educational workshops, or community stays in Portugal.')" class="w-full py-3.5 rounded-full bg-terracotta text-white font-medium text-center shadow-sm hover:bg-terracotta-hover transition-colors">
+                    Get Involved
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. FULL-BLEED HERO SECTION
+    ====================================================================== -->
+    <section class="relative min-h-[92vh] flex items-center pt-20 overflow-hidden">
+        <!-- Background Image with Organic Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1E3A2F/F9F8F4?text=Spirala+Ecovillage+Portugal';"
+                alt="Golden sunlight over rolling regenerative hills and olive groves in rural Portugal" 
+                class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/90 via-forest-dark/70 to-forest-dark/35"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/80 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+            <div class="max-w-3xl">
+                <!-- Non-Profit Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/15 backdrop-blur-md border border-cream/25 text-cream text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                    <span>Non-Profit Ecological Sanctuary • Central Portugal</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-medium text-cream leading-[1.1] tracking-tight mb-6">
+                    Healing the land, <br class="hidden sm:inline">
+                    <span class="italic font-normal text-terracotta-light">rewilding</span> how we live together.
+                </h1>
+
+                <p class="text-base sm:text-lg lg:text-xl text-cream/90 leading-relaxed max-w-2xl mb-10 font-normal">
+                    Spirala Ecovillage is a living laboratory for permaculture, water retention, natural building, and conscious community—restoring degraded Mediterranean landscapes into thriving biodiverse ecosystems.
+                </p>
+
+                <!-- Dual CTAs -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="#mission" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-terracotta text-white font-semibold text-base hover:bg-terracotta-hover transition-all shadow-lg hover:shadow-xl">
+                        <span>Explore Our Vision</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                        </svg>
+                    </a>
+                    <button onclick="openModal('Volunteer With Us (WWOOF & Residencies)', 'Apply for our 2-week to 3-month hands-on permaculture and ecological restoration residencies in Portugal.')" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-cream/15 hover:bg-cream/25 backdrop-blur-md border border-cream/30 text-cream font-semibold text-base transition-all">
+                        <span>Volunteer With Us</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Scroll Hint -->
+        <div class="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 items-center gap-3 text-cream/70 text-xs uppercase tracking-[0.2em]">
+            <span>Scroll to explore</span>
+            <div class="w-12 h-[1px] bg-cream/40"></div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MISSION & STORY SECTION
+    ====================================================================== -->
+    <section id="mission" class="py-20 lg:py-32 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Editorial Image Collage -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[4/5] bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x1000/8FA395/1E3A2F?text=Regenerative+Agriculture';"
+                            alt="Hands holding freshly harvested organic heirloom vegetables in soil" 
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <!-- Floating Quote Card -->
+                    <div class="hidden sm:block absolute -bottom-8 -right-6 max-w-xs bg-forest text-cream p-6 rounded-2xl shadow-xl border border-cream/10">
+                        <p class="font-serif italic text-lg leading-snug mb-3">
+                            “We do not own the land; we belong to it as stewards for the next seven generations.”
+                        </p>
+                        <p class="text-xs uppercase tracking-widest text-sage font-semibold">Spirala Founding Charter</p>
+                    </div>
+                </div>
+
+                <!-- Right Mission Narrative -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-terracotta font-semibold text-xs uppercase tracking-[0.2em]">
+                        <span class="w-8 h-[1.5px] bg-terracotta"></span>
+                        <span>Our Non-Profit Story</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-forest leading-tight">
+                        From fire-scarred hillside to an abundant <span class="italic text-terracotta">food forest</span>.
+                    </h2>
+
+                    <p class="text-forest/80 text-base sm:text-lg leading-relaxed">
+                        Founded as a registered non-profit association in rural Portugal, Spirala Ecovillage began with a simple yet urgent question: <em>How can human settlement actively heal ecosystems rather than deplete them?</em>
+                    </p>
+
+                    <p class="text-forest/80 text-base leading-relaxed">
+                        Across the Iberian Peninsula, rural abandonment, monoculture eucalyptus, and desertification threaten local biodiversity. On our sanctuary land, volunteers, ecologists, and residents work side-by-side to slow rainwater through keyline swales, rebuild living topsoil, restore native cork and holm oak woodlands, and model low-impact off-grid living.
+                    </p>
+
+                    <!-- Principles Checklist -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-cream-dark/70 border border-forest/5">
+                            <div class="w-6 h-6 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-forest">100% Non-Profit Reinvestment</h4>
+                                <p class="text-xs text-forest-muted mt-1">All workshop fees and donations fund reforestation & open education.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-cream-dark/70 border border-forest/5">
+                            <div class="w-6 h-6 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-forest">Open-Source Blueprints</h4>
+                                <p class="text-xs text-forest-muted mt-1">We document every water system, cob build, and soil experiment freely.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <a href="#pillars" class="inline-flex items-center gap-2 text-forest font-semibold text-sm hover:text-terracotta transition-colors group">
+                            <span>Discover our three foundational pillars</span>
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. CORE PILLARS 3-COLUMN CARD GRID
+    ====================================================================== -->
+    <section id="pillars" class="py-20 lg:py-28 bg-cream-dark/60 border-y border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em] block mb-3">How We Regenerate</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-forest mb-4">Three Pillars of Living Harmony</h2>
+                <p class="text-forest/75 text-base sm:text-lg">
+                    Our daily rhythm weaves ecological stewardship, human connection, and hands-on learning into an integrated regenerative culture.
+                </p>
+            </div>
+
+            <!-- 3-Column Card Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Pillar 1: Permaculture & Land Regeneration -->
+                <article class="group bg-cream rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-forest text-cream flex items-center justify-center mb-6 group-hover:bg-terracotta transition-colors duration-300">
+                            <!-- Sprout / Permaculture SVG -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 7.5 9.5 5 6 5c0 3.5 2.5 6 6 6zm0 0c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 21h14"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-forest-muted">Pillar 01</span>
+                        <h3 class="font-serif text-2xl font-medium text-forest mt-1 mb-3">Permaculture & Land Regeneration</h3>
+                        <p class="text-forest/75 text-sm sm:text-base leading-relaxed mb-6">
+                            Syntropic agroforestry, rainwater harvesting ponds, composting toilets, and seed saving—turning arid soil into resilient, self-sustaining Mediterranean food forests.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-forest/10 text-xs sm:text-sm text-forest/80 font-medium">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Keyline water retention landscapes</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Native Portuguese reforestation</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Heirloom organic seed bank</li>
+                    </ul>
+                </article>
+
+                <!-- Pillar 2: Community & Slow Living -->
+                <article class="group bg-cream rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-forest text-cream flex items-center justify-center mb-6 group-hover:bg-terracotta transition-colors duration-300">
+                            <!-- Community Circle / Hearth SVG -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-2.5 1.5-5 4-8z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 19c1.8-1.2 4.3-2 7-2s5.2.8 7 2"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-forest-muted">Pillar 02</span>
+                        <h3 class="font-serif text-2xl font-medium text-forest mt-1 mb-3">Community & Slow Living</h3>
+                        <p class="text-forest/75 text-sm sm:text-base leading-relaxed mb-6">
+                            Practicing sociocratic governance, non-violent communication, shared farm-to-table meals, and seasonal rituals that honor human wellbeing alongside nature’s rhythms.
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-forest/10 text-xs sm:text-sm text-forest/80 font-medium">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Sociocracy & shared stewardship</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Daily communal plant-rich meals</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Mindful offline presence</li>
+                    </ul>
+                </article>
+
+                <!-- Pillar 3: Education & Workshops -->
+                <article class="group bg-cream rounded-3xl p-8 border border-forest/10 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-forest text-cream flex items-center justify-center mb-6 group-hover:bg-terracotta transition-colors duration-300">
+                            <!-- Compass / Natural Building Education SVG -->
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-forest-muted">Pillar 03</span>
+                        <h3 class="font-serif text-2xl font-medium text-forest mt-1 mb-3">Education & Workshops</h3>
+                        <p class="text-forest/75 text-sm sm:text-base leading-relaxed mb-6">
+                            Empowering changemakers with practical skills in natural earth building, off-grid solar systems, herbal medicine, and Permaculture Design Certificates (PDC).
+                        </p>
+                    </div>
+                    <ul class="space-y-2 pt-4 border-t border-forest/10 text-xs sm:text-sm text-forest/80 font-medium">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Certified PDC & earth-building courses</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Youth & local school eco-days</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>Skill-sharing volunteer residencies</li>
+                    </ul>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. UPCOMING EXPERIENCES / INTERACTIVE FILTERABLE CARDS
+    ====================================================================== -->
+    <section id="experiences" class="py-20 lg:py-32 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header & Filter Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                <div class="max-w-2xl">
+                    <span class="text-terracotta font-semibold text-xs uppercase tracking-[0.2em] block mb-3">Participate & Immerse</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-forest">Ways to Experience Spirala</h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div id="experience-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-forest text-cream transition-all shadow-sm">
+                        All Experiences
+                    </button>
+                    <button data-filter="volunteering" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream-dark text-forest hover:bg-forest/10 transition-all">
+                        Volunteering / WWOOF
+                    </button>
+                    <button data-filter="workshops" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream-dark text-forest hover:bg-forest/10 transition-all">
+                        Workshops
+                    </button>
+                    <button data-filter="stays" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream-dark text-forest hover:bg-forest/10 transition-all">
+                        Community Stays
+                    </button>
+                    <button data-filter="events" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream-dark text-forest hover:bg-forest/10 transition-all">
+                        Events
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Cards Grid -->
+            <div id="experiences-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Volunteering -->
+                <div class="experience-card group bg-cream-light rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="volunteering">
+                    <div class="relative h-56 overflow-hidden bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1592419044706-39796d40f98c?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/2C5243/F9F8F4?text=Spring+Volunteer+Residency';"
+                            alt="Volunteers planting saplings in regenerative garden beds" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-forest/90 backdrop-blur-sm text-cream text-xs font-medium">
+                            Volunteering / WWOOF
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-terracotta font-semibold uppercase tracking-wider mb-2">
+                                <span>Rolling Monthly Intake • Min 2 Weeks</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-forest mb-2">Regenerative Land Stewardship Residency</h3>
+                            <p class="text-forest/75 text-sm leading-relaxed mb-6">
+                                Exchange 25 hours/week of hands-on agroforestry, trail building, and kitchen support for bell-tent accommodation, three organic meals daily, and weekly permaculture classes.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-forest-muted">Food & Stay Included</span>
+                            <button onclick="openModal('Apply: Land Stewardship Residency', 'Share your preferred dates and relevant skills (gardening, carpentry, cooking, or digital storytelling).')" class="text-sm font-semibold text-terracotta hover:text-terracotta-hover inline-flex items-center gap-1">
+                                <span>Apply Now</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Workshop -->
+                <div class="experience-card group bg-cream-light rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="workshops">
+                    <div class="relative h-56 overflow-hidden bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/C86D51/F9F8F4?text=Natural+Building+Workshop';"
+                            alt="Earthen cob wall and natural timber architecture" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-terracotta text-white text-xs font-medium">
+                            Workshops
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-terracotta font-semibold uppercase tracking-wider mb-2">
+                                <span>May 14 – May 24 • 10-Day Immersion</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-forest mb-2">Natural Building: Cob, Lime Plaster & Reciprocal Roofs</h3>
+                            <p class="text-forest/75 text-sm leading-relaxed mb-6">
+                                Learn how to build breathable, zero-carbon structures using local clay, straw, stone, and harvested timber while constructing our new community seed library.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-forest-muted">Sliding Scale Non-Profit Fee</span>
+                            <button onclick="openModal('Reserve Spot: Natural Building Workshop', 'Request the full syllabus and sliding-scale scholarship options for our May Natural Building Immersion.')" class="text-sm font-semibold text-terracotta hover:text-terracotta-hover inline-flex items-center gap-1">
+                                <span>Request Syllabus</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Community Stays -->
+                <div class="experience-card group bg-cream-light rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="stays">
+                    <div class="relative h-56 overflow-hidden bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/4A665B/F9F8F4?text=Eco+Retreat+Stays';"
+                            alt="Canvas eco-tent nestled among cork oak trees at dusk" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-forest/90 backdrop-blur-sm text-cream text-xs font-medium">
+                            Community Stays
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-terracotta font-semibold uppercase tracking-wider mb-2">
+                                <span>April – October • 3 to 14 Nights</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-forest mb-2">Slow Living & Sabbatical Eco-Stays</h3>
+                            <p class="text-forest/75 text-sm leading-relaxed mb-6">
+                                Unplug from digital noise in solar-powered wooden cabins or glamping yurts. Enjoy morning yoga, forest bathing, spring-fed natural swimming ponds, and garden harvests.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-forest-muted">Supports Land Conservation</span>
+                            <button onclick="openModal('Inquire: Slow Living Eco-Stay', 'Let us know your desired arrival dates and accommodation preference (Eco-Cabin, Yurt, or Camper Pitch).')" class="text-sm font-semibold text-terracotta hover:text-terracotta-hover inline-flex items-center gap-1">
+                                <span>Check Availability</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Workshop (PDC) -->
+                <div class="experience-card group bg-cream-light rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="workshops">
+                    <div class="relative h-56 overflow-hidden bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/1E3A2F/F9F8F4?text=Permaculture+Design+Course';"
+                            alt="Lush Mediterranean herb spiral and terraced permaculture beds" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-terracotta text-white text-xs font-medium">
+                            Workshops
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-terracotta font-semibold uppercase tracking-wider mb-2">
+                                <span>September 6 – 20 • 72-Hour Certified</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-forest mb-2">Mediterranean Permaculture Design Certificate (PDC)</h3>
+                            <p class="text-forest/75 text-sm leading-relaxed mb-6">
+                                Master dryland water harvesting, soil microbiology, agroforestry design, and invisible social structures on a real-world regenerative demonstration site.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-forest-muted">Internationally Accredited</span>
+                            <button onclick="openModal('Enroll: September PDC Course', 'Receive the detailed curriculum, teacher bios, and early-bird registration info for our autumn PDC.')" class="text-sm font-semibold text-terracotta hover:text-terracotta-hover inline-flex items-center gap-1">
+                                <span>Learn More</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Events -->
+                <div class="experience-card group bg-cream-light rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="events">
+                    <div class="relative h-56 overflow-hidden bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/8FA395/1E3A2F?text=Summer+Solstice+Gathering';"
+                            alt="Community outdoor dinner table under olive trees at sunset" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-forest/90 backdrop-blur-sm text-cream text-xs font-medium">
+                            Events
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-terracotta font-semibold uppercase tracking-wider mb-2">
+                                <span>June 20 – 22 • Open Community Gathering</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-forest mb-2">Summer Solstice Seed Swap & Acoustic Gathering</h3>
+                            <p class="text-forest/75 text-sm leading-relaxed mb-6">
+                                Celebrate the longest day of the year with local Portuguese farmers, seed exchanges, land tours, acoustic fireside music, and a harvest feast.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-forest-muted">Donation-Based Entry</span>
+                            <button onclick="openModal('RSVP: Summer Solstice Gathering', 'Register your attendance for our June Solstice Open Day & Seed Swap in Central Portugal.')" class="text-sm font-semibold text-terracotta hover:text-terracotta-hover inline-flex items-center gap-1">
+                                <span>RSVP Free</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Digital / Skilled Volunteering -->
+                <div class="experience-card group bg-cream-light rounded-3xl overflow-hidden border border-forest/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col" data-category="volunteering">
+                    <div class="relative h-56 overflow-hidden bg-cream-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/2C5243/F9F8F4?text=Skilled+Creative+Fellowship';"
+                            alt="Creative collaborators working outdoors with notebooks and laptops" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-forest/90 backdrop-blur-sm text-cream text-xs font-medium">
+                            Volunteering / WWOOF
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs text-terracotta font-semibold uppercase tracking-wider mb-2">
+                                <span>Remote & On-Site • Flexible</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-medium text-forest mb-2">Digital & Creative Impact Fellowship</h3>
+                            <p class="text-forest/75 text-sm leading-relaxed mb-6">
+                                Lend your skills in web design, documentary filmmaking, grant writing, or ecological mapping to amplify our non-profit mission worldwide.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-forest-muted">Remote or On-Land Exchange</span>
+                            <button onclick="openModal('Pitch Your Skills: Creative Fellowship', 'Tell us about your creative, technical, or fundraising background and how you would love to collaborate.')" class="text-sm font-semibold text-terracotta hover:text-terracotta-hover inline-flex items-center gap-1">
+                                <span>Collaborate</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. IMPACT & SUSTAINABILITY METRICS STRIP
+    ====================================================================== -->
+    <section id="impact" class="py-20 bg-forest text-cream relative overflow-hidden">
+        <!-- Decorative Subtle Organic Circle -->
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-forest-light/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-terracotta/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                <div>
+                    <span class="text-terracotta-light font-semibold text-xs uppercase tracking-[0.2em] block mb-2">Measurable Regeneration</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-cream">Ecological & Community Impact</h2>
+                </div>
+                <p class="text-cream/75 text-sm max-w-md">
+                    Every tree planted and every liter of rainwater captured contributes to long-term climate resilience in Central Portugal.
+                </p>
+            </div>
+
+            <!-- 4-Column Metrics Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                
+                <div class="p-6 sm:p-8 rounded-3xl bg-cream/5 border border-cream/10 backdrop-blur-sm">
+                    <div class="font-serif text-4xl sm:text-5xl font-semibold text-terracotta-light mb-2">18+</div>
+                    <div class="text-base sm:text-lg font-medium text-cream">Hectares Regenerated</div>
+                    <p class="text-xs sm:text-sm text-cream/65 mt-2">Converted from degraded scrubland into terraced agroforestry & wildlife corridors.</p>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-3xl bg-cream/5 border border-cream/10 backdrop-blur-sm">
+                    <div class="font-serif text-4xl sm:text-5xl font-semibold text-terracotta-light mb-2">4,200</div>
+                    <div class="text-base sm:text-lg font-medium text-cream">Native Trees Planted</div>
+                    <p class="text-xs sm:text-sm text-cream/65 mt-2">Cork oak, chestnut, olive, carob, and nitrogen-fixing pioneer species.</p>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-3xl bg-cream/5 border border-cream/10 backdrop-blur-sm">
+                    <div class="font-serif text-4xl sm:text-5xl font-semibold text-terracotta-light mb-2">340+</div>
+                    <div class="text-base sm:text-lg font-medium text-cream">Volunteers Hosted</div>
+                    <p class="text-xs sm:text-sm text-cream/65 mt-2">Changemakers from 38 countries learning hands-on regenerative skills.</p>
+                </div>
+
+                <div class="p-6 sm:p-8 rounded-3xl bg-cream/5 border border-cream/10 backdrop-blur-sm">
+                    <div class="font-serif text-4xl sm:text-5xl font-semibold text-terracotta-light mb-2">100%</div>
+                    <div class="text-base sm:text-lg font-medium text-cream">Off-Grid Solar & Spring</div>
+                    <p class="text-xs sm:text-sm text-cream/65 mt-2">Powered entirely by photovoltaic arrays, gravity-fed springs, and greywater reedbeds.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. DONATION / NON-PROFIT SUPPORT & FOOTER SECTION
+    ====================================================================== -->
+    <section id="donate" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream-dark rounded-[2.5rem] p-8 sm:p-12 lg:p-16 border border-forest/10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Support Pitch -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold uppercase tracking-wider">
+                            Support Our Non-Profit Mission
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-forest leading-tight">
+                            Help us plant the next <span class="italic text-terracotta">1,000 native trees</span> this winter.
+                        </h2>
+                        <p class="text-forest/80 text-base leading-relaxed">
+                            As a grassroots non-profit association, Spirala relies on community generosity to purchase native saplings, expand rainwater retention ponds, and offer free permaculture scholarships to local youth.
+                        </p>
+                        <div class="pt-2 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-forest-muted font-medium">
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Registered Non-Profit (Associação)
+                            </span>
+                            <span class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                100% Direct Land Impact
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Donation Widget -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-cream rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-md">
+                            <!-- Frequency Toggle -->
+                            <div class="flex p-1 rounded-full bg-cream-dark mb-6">
+                                <button type="button" id="freq-once" onclick="setDonationFreq('once')" class="flex-1 py-2.5 rounded-full text-sm font-semibold bg-forest text-cream transition-all">
+                                    One-Time Gift
+                                </button>
+                                <button type="button" id="freq-monthly" onclick="setDonationFreq('monthly')" class="flex-1 py-2.5 rounded-full text-sm font-semibold text-forest/70 hover:text-forest transition-all">
+                                    Monthly Steward
+                                </button>
+                            </div>
+
+                            <!-- Tier Selector Buttons -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                                <button type="button" onclick="selectTier(15, this)" class="tier-btn py-3.5 px-4 rounded-2xl border-2 border-forest/15 text-forest font-serif text-xl font-semibold hover:border-terracotta transition-all">
+                                    €15
+                                </button>
+                                <button type="button" onclick="selectTier(35, this)" class="tier-btn active py-3.5 px-4 rounded-2xl border-2 border-terracotta bg-terracotta/10 text-forest font-serif text-xl font-semibold transition-all">
+                                    €35
+                                </button>
+                                <button type="button" onclick="selectTier(75, this)" class="tier-btn py-3.5 px-4 rounded-2xl border-2 border-forest/15 text-forest font-serif text-xl font-semibold hover:border-terracotta transition-all">
+                                    €75
+                                </button>
+                                <button type="button" onclick="selectCustomTier(this)" class="tier-btn py-3.5 px-4 rounded-2xl border-2 border-forest/15 text-forest font-sans text-sm font-semibold hover:border-terracotta transition-all">
+                                    Custom
+                                </button>
+                            </div>
+
+                            <!-- Custom Amount Input (Hidden by default) -->
+                            <div id="custom-amount-wrapper" class="hidden mb-4">
+                                <label for="custom-amount-input" class="sr-only">Custom Euro Amount</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 font-serif text-lg text-forest">€</span>
+                                    <input type="number" id="custom-amount-input" min="5" placeholder="Enter amount in EUR" class="w-full pl-9 pr-4 py-3 rounded-xl bg-cream-dark border border-forest/20 text-forest font-medium focus:outline-none focus:border-terracotta">
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Impact Description -->
+                            <div id="tier-impact-text" class="p-4 rounded-2xl bg-sage-light/60 text-forest text-sm mb-6 flex items-center gap-3">
+                                <span class="text-xl">🌱</span>
+                                <span><strong>€35 plants 7 native cork & olive saplings</strong> with organic mulch and drip irrigation protection.</span>
+                            </div>
+
+                            <!-- Donate Action Button -->
+                            <button type="button" onclick="handleDonateClick()" class="w-full py-4 rounded-full bg-terracotta hover:bg-terracotta-hover text-white font-semibold text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                <span id="donate-btn-label">Donate €35 to Spirala</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER & NEWSLETTER
+    ====================================================================== -->
+    <footer class="bg-forest-dark text-cream pt-16 pb-12 border-t border-cream/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-12 border-b border-cream/10">
+                
+                <!-- Col 1: Brand & Location -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-terracotta text-white flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 12c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3c-2.76 0-5-2.24-5-5s2.24-5 5-5c3.87 0 7 3.13 7 7s-3.13 7-7 7c-4.97 0-9-4.03-9-9s4.03-9 9-9" />
+                            </svg>
+                        </div>
+                        <span class="font-serif text-2xl font-semibold tracking-tight text-cream">Spirala Ecovillage</span>
+                    </div>
+                    <p class="text-cream/70 text-sm leading-relaxed">
+                        A non-profit regenerative community, permaculture education center, and ecological sanctuary nestled in the hills of Central Portugal.
+                    </p>
+                    <p class="text-xs text-sage font-medium">
+                        📍 Serra da Estrela / Central Region, Portugal<br>
+                        ✉️ hello@spiralaecovillage.org
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Navigation -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Explore</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80">
+                        <li><a href="#mission" class="hover:text-terracotta-light transition-colors">Our Mission</a></li>
+                        <li><a href="#pillars" class="hover:text-terracotta-light transition-colors">Core Pillars</a></li>
+                        <li><a href="#experiences" class="hover:text-terracotta-light transition-colors">Workshops & Stays</a></li>
+                        <li><a href="#impact" class="hover:text-terracotta-light transition-colors">Impact Report</a></li>
+                        <li><a href="#donate" class="hover:text-terracotta-light transition-colors">Donate</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Get Involved -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Participate</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80">
+                        <li><button onclick="openModal('Volunteer / WWOOF Application', 'Apply to join our land stewardship team in Portugal.')" class="hover:text-terracotta-light transition-colors text-left">WWOOF Volunteering</button></li>
+                        <li><button onclick="openModal('Digital Volunteer Collaboration', 'Offer your design, tech, or storytelling skills to Spirala.')" class="hover:text-terracotta-light transition-colors text-left">Digital Volunteers</button></li>
+                        <li><button onclick="openModal('School & Group Visits', 'Arrange an educational day trip for students or researchers.')" class="hover:text-terracotta-light transition-colors text-left">Educational Visits</button></li>
+                        <li><button onclick="openModal('Press & Partnerships', 'Connect with our non-profit board for ecological partnerships.')" class="hover:text-terracotta-light transition-colors text-left">Partnerships</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Seasonal Newsletter -->
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-sage font-semibold">Letters From The Land</h4>
+                    <p class="text-sm text-cream/75">
+                        Receive seasonal updates on harvest milestones, upcoming PDC courses, and volunteer openings. Zero spam, sent once a season.
+                    </p>
+                    <form id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input 
+                            type="email" 
+                            id="newsletter-email" 
+                            required 
+                            placeholder="your@email.com" 
+                            class="flex-1 px-4 py-3 rounded-full bg-cream/10 border border-cream/20 text-cream placeholder:text-cream/45 text-sm focus:outline-none focus:border-terracotta-light"
+                        />
+                        <button type="submit" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold transition-colors shrink-0">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p id="newsletter-feedback" class="text-xs text-terracotta-light hidden"></p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright & Redesign Note -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/55">
+                <p>&copy; <span id="current-year"></span> Spirala Ecovillage Non-Profit Association. All rights reserved.</p>
+                <p>Redesigned Concept Mockup • Built with love for nature & regenerative living</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE INQUIRY / APPLICATION MODAL (Replaces alert/confirm)
+    ====================================================================== -->
+    <div id="inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/75 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-forest/15 relative animate-[fadeIn_0.2s_ease-out]">
+            <!-- Close Button -->
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-cream-dark hover:bg-forest/10 text-forest flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <span class="text-xs font-semibold uppercase tracking-widest text-terracotta block mb-1">Spirala Ecovillage</span>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-medium text-forest mb-2">Get Involved</h3>
+            <p id="modal-subtitle" class="text-sm text-forest/75 mb-6">Send a message to our community coordinators in Portugal.</p>
+
+            <!-- Form View -->
+            <form id="modal-form" onsubmit="handleModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label for="inquirer-name" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">Full Name</label>
+                    <input type="text" id="inquirer-name" required placeholder="e.g., Sofia Mendes" class="w-full px-4 py-3 rounded-xl bg-cream-dark border border-forest/15 text-forest text-sm focus:outline-none focus:border-terracotta">
+                </div>
+
+                <div>
+                    <label for="inquirer-email" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">Email Address</label>
+                    <input type="email" id="inquirer-email" required placeholder="sofia@example.com" class="w-full px-4 py-3 rounded-xl bg-cream-dark border border-forest/15 text-forest text-sm focus:outline-none focus:border-terracotta">
+                </div>
+
+                <div>
+                    <label for="inquirer-message" class="block text-xs font-semibold uppercase tracking-wider text-forest/80 mb-1.5">Your Message / Preferred Dates</label>
+                    <textarea id="inquirer-message" rows="3" required placeholder="Share a bit about yourself, your connection to nature, or questions..." class="w-full px-4 py-3 rounded-xl bg-cream-dark border border-forest/15 text-forest text-sm focus:outline-none focus:border-terracotta"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-light text-cream font-semibold text-sm transition-colors shadow-md">
+                    Send Inquiry to Spirala
+                </button>
+            </form>
+
+            <!-- Success Confirmation State -->
+            <div id="modal-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-full bg-forest text-cream mx-auto flex items-center justify-center">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h4 class="font-serif text-2xl font-medium text-forest">Obrigado! Message Received</h4>
+                <p class="text-sm text-forest/75 max-w-sm mx-auto">
+                    Our community stewards check messages every few days between garden harvests. We look forward to connecting with you soon!
+                </p>
+                <button onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-terracotta text-white text-sm font-semibold hover:bg-terracotta-hover transition-colors">
+                    Return to Page
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERACTIVITY
+    ====================================================================== -->
+    <script>
+        // Set dynamic footer year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // -----------------------------------------------------------------
+        // 1. Mobile Hamburger Menu Logic
+        // -----------------------------------------------------------------
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // -----------------------------------------------------------------
+        // 2. Interactive Filterable Experiences Cards
+        // -----------------------------------------------------------------
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const experienceCards = document.querySelectorAll('.experience-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-forest', 'text-cream', 'shadow-sm');
+                    b.classList.add('bg-cream-dark', 'text-forest');
+                });
+                // Apply active style to clicked button
+                btn.classList.remove('bg-cream-dark', 'text-forest');
+                btn.classList.add('bg-forest', 'text-cream', 'shadow-sm');
+
+                const selectedFilter = btn.getAttribute('data-filter');
+
+                experienceCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // -----------------------------------------------------------------
+        // 3. Interactive Donation Tier Selector
+        // -----------------------------------------------------------------
+        let selectedAmount = 35;
+        let donationFrequency = 'once'; // 'once' or 'monthly'
+
+        const tierImpactDescriptions = {
+            15: "<strong>€15 funds heirloom organic seeds</strong> and soil compost inoculants for our community kitchen garden.",
+            35: "<strong>€35 plants 7 native cork & olive saplings</strong> with organic mulch and drip irrigation protection.",
+            75: "<strong>€75 sponsors a full day of permaculture education</strong> for a local Portuguese youth or student.",
+            custom: "<strong>Every euro directly regenerates soil</strong>, harvests rainwater, and sustains our open-source sanctuary."
+        };
+
+        function updateDonationUI() {
+            const btnLabel = document.getElementById('donate-btn-label');
+            const freqSuffix = donationFrequency === 'monthly' ? '/month' : '';
+            btnLabel.textContent = `Donate €${selectedAmount}${freqSuffix} to Spirala`;
+        }
+
+        function setDonationFreq(freq) {
+            donationFrequency = freq;
+            const onceBtn = document.getElementById('freq-once');
+            const monthlyBtn = document.getElementById('freq-monthly');
+
+            if (freq === 'once') {
+                onceBtn.className = 'flex-1 py-2.5 rounded-full text-sm font-semibold bg-forest text-cream transition-all';
+                monthlyBtn.className = 'flex-1 py-2.5 rounded-full text-sm font-semibold text-forest/70 hover:text-forest transition-all';
+            } else {
+                monthlyBtn.className = 'flex-1 py-2.5 rounded-full text-sm font-semibold bg-forest text-cream transition-all';
+                onceBtn.className = 'flex-1 py-2.5 rounded-full text-sm font-semibold text-forest/70 hover:text-forest transition-all';
+            }
+            updateDonationUI();
+        }
+
+        function selectTier(amount, btnElement) {
+            selectedAmount = amount;
+            document.getElementById('custom-amount-wrapper').classList.add('hidden');
+
+            document.querySelectorAll('.tier-btn').forEach(b => {
+                b.classList.remove('border-terracotta', 'bg-terracotta/10');
+                b.classList.add('border-forest/15');
+            });
+            btnElement.classList.remove('border-forest/15');
+            btnElement.classList.add('border-terracotta', 'bg-terracotta/10');
+
+            document.getElementById('tier-impact-text').innerHTML = `
+                <span class="text-xl">🌱</span>
+                <span>${tierImpactDescriptions[amount]}</span>
+            `;
+            updateDonationUI();
+        }
+
+        function selectCustomTier(btnElement) {
+            document.querySelectorAll('.tier-btn').forEach(b => {
+                b.classList.remove('border-terracotta', 'bg-terracotta/10');
+                b.classList.add('border-forest/15');
+            });
+            btnElement.classList.remove('border-forest/15');
+            btnElement.classList.add('border-terracotta', 'bg-terracotta/10');
+
+            const wrapper = document.getElementById('custom-amount-wrapper');
+            const input = document.getElementById('custom-amount-input');
+            wrapper.classList.remove('hidden');
+            input.focus();
+
+            selectedAmount = input.value ? Number(input.value) : 50;
+            document.getElementById('tier-impact-text').innerHTML = `
+                <span class="text-xl">🌿</span>
+                <span>${tierImpactDescriptions.custom}</span>
+            `;
+            updateDonationUI();
+        }
+
+        document.getElementById('custom-amount-input').addEventListener('input', (e) => {
+            const val = Number(e.target.value);
+            selectedAmount = val > 0 ? val : 5;
+            updateDonationUI();
+        });
+
+        function handleDonateClick() {
+            const freqText = donationFrequency === 'monthly' ? 'Monthly Steward Contribution' : 'One-Time Ecological Contribution';
+            openModal(
+                `Complete Your €${selectedAmount} Gift`,
+                `Thank you for supporting Spirala Ecovillage (${freqText}). Leave your email to receive our non-profit bank transfer / Stripe link & tax receipt.`
+            );
+        }
+
+        // -----------------------------------------------------------------
+        // 4. Inquiry & Application Modal Controls
+        // -----------------------------------------------------------------
+        const modal = document.getElementById('inquiry-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalForm = document.getElementById('modal-form');
+        const modalSuccess = document.getElementById('modal-success');
+
+        function openModal(title, subtitle) {
+            // Ensure mobile drawer closes if open
+            mobileMenu.classList.add('hidden');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+
+            modalTitle.textContent = title;
+            modalSubtitle.textContent = subtitle;
+            modalForm.classList.remove('hidden');
+            modalSuccess.classList.add('hidden');
+            modalForm.reset();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            modalForm.classList.add('hidden');
+            modalSuccess.classList.remove('hidden');
+        }
+
+        // -----------------------------------------------------------------
+        // 5. Newsletter Subscription Handler
+        // -----------------------------------------------------------------
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletter-email');
+            const feedback = document.getElementById('newsletter-feedback');
+            feedback.textContent = `Welcome to the Spirala circle! Seasonal dispatches will be sent to ${emailInput.value}.`;
+            feedback.classList.remove('hidden');
+            emailInput.value = '';
+        }
+    </script>
+</body>
+</html>
